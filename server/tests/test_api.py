@@ -1,7 +1,9 @@
 import asyncio
 import json
+import mimetypes
 from pathlib import Path
 
+import httpx2
 import pytest
 from fastapi.testclient import TestClient
 from google.genai import errors
@@ -157,3 +159,29 @@ def test_gemini_errors_become_speakable(monkeypatch, code, words):
 
     with pytest.raises(narrator_module.NarratorError, match=words):
         asyncio.run(run())
+
+
+def test_an_unreachable_gemini_becomes_speakable():
+    narrator = GeminiNarrator("test-key", "test-model")
+
+    async def refuse(request):
+        raise httpx2.ConnectError("refused", request=request)
+
+    # Fail inside the SDK's own HTTP client, so this breaks if the SDK changes library.
+    narrator._client._api_client._async_httpx_client = httpx2.AsyncClient(
+        transport=httpx2.MockTransport(refuse)
+    )
+
+    async def run():
+        async for _ in narrator.ask("Hi", None, [], []):
+            pass
+
+    with pytest.raises(NarratorError, match="couldn't reach"):
+        asyncio.run(run())
+
+
+def test_scripts_are_served_as_scripts_even_if_windows_disagrees(tmp_path):
+    (tmp_path / "app.js").write_text("1")
+    mimetypes.add_type("text/plain", ".js")
+    response = client(web_dir=tmp_path).get("/app.js")
+    assert response.headers["content-type"].startswith("text/javascript")

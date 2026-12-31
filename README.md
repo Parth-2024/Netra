@@ -23,13 +23,30 @@ label or checking that a path is clear.
 
 You need Python 3.12+, Node 22+ and a [Gemini API key](https://aistudio.google.com/apikey).
 
-```sh
-cp .env.example .env            # then put your key in .env
-python3 -m venv .venv
-.venv/bin/pip install -r server/requirements.txt      # Windows: .venv\Scripts\pip
-cd web && npm install && npm run build && cd ..
-.venv/bin/uvicorn netra.main:create_app --factory --app-dir server
+**Windows (Command Prompt)**
+
+```bat
+copy .env.example .env
+py -m venv .venv
+.venv\Scripts\python -m pip install -r server\requirements.txt
+cd web
+npm install
+npm run build
+cd ..
+.venv\Scripts\python -m uvicorn netra.main:create_app --factory --app-dir server
 ```
+
+**macOS and Linux**
+
+```sh
+cp .env.example .env
+python3 -m venv .venv
+.venv/bin/python -m pip install -r server/requirements.txt
+cd web && npm install && npm run build && cd ..
+.venv/bin/python -m uvicorn netra.main:create_app --factory --app-dir server
+```
+
+Put your key in `.env` before the last step.
 
 Open <http://localhost:8000>. To look around without a key, set `NETRA_DEMO=1` in `.env`.
 
@@ -73,6 +90,8 @@ Faces are matched on the device with [face-api](https://github.com/vladmandic/fa
 used only when the same person is recognised in at least two frames.
 
 ## Work on it
+
+On Windows, write `.venv\Scripts\python -m` in place of `.venv/bin/`.
 
 ```sh
 .venv/bin/pip install -r server/requirements-dev.txt

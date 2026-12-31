@@ -2,6 +2,7 @@
 
 import json
 import logging
+import mimetypes
 from collections.abc import AsyncIterator
 from typing import Annotated
 
@@ -72,6 +73,10 @@ def create_app(settings: Settings | None = None, narrator: Narrator | None = Non
         )
 
     if settings.web_dir.is_dir():
+        # Windows takes file types from its registry, where .js is often plain text. Browsers
+        # refuse to run that, which leaves a blank page.
+        mimetypes.add_type("text/javascript", ".js")
+        mimetypes.add_type("application/manifest+json", ".webmanifest")
         app.mount("/", StaticFiles(directory=settings.web_dir, html=True), name="web")
     return app
 

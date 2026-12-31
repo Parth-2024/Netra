@@ -6,7 +6,7 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Protocol
 
-import httpx
+import httpx2
 from google import genai
 from google.genai import errors, types
 
@@ -78,7 +78,7 @@ class GeminiNarrator:
         except errors.APIError as error:
             log.warning("Gemini refused a request: %s %s", error.code, error.status)
             raise NarratorError(_explain(error)) from error
-        except httpx.HTTPError as error:
+        except httpx2.HTTPError as error:
             log.warning("Could not reach Gemini: %s", type(error).__name__)
             raise NarratorError(
                 "I couldn't reach the description service. Please check the connection."
