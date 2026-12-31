@@ -1,0 +1,458 @@
+/* Marigold and ink: strong contrast for low vision, and the colour of every celebration. */
+:root {
+  --ink: #17143a;
+  --marigold: #ffb81c;
+  --ground: var(--marigold);
+  --text: var(--ink);
+  --action: var(--ink);
+  --on-action: var(--marigold);
+  --field: #ffe3a3;
+  --fill: #413a86;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-look="day"]) {
+    --ground: var(--ink);
+    --text: #fff1d2;
+    --action: var(--marigold);
+    --on-action: var(--ink);
+    --field: #2c2760;
+    --fill: #fff1d2;
+    color-scheme: dark;
+  }
+}
+:root[data-look="night"] {
+  --ground: var(--ink);
+  --text: #fff1d2;
+  --action: var(--marigold);
+  --on-action: var(--ink);
+  --field: #2c2760;
+  --fill: #fff1d2;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--ground);
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 400 1.25rem/1.45 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 800;
+  text-wrap: balance;
+}
+h1:focus {
+  outline: none;
+}
+h2,
+legend,
+.select > span {
+  font-size: 1.25rem;
+  font-weight: 800;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-height: 3.5rem;
+  padding: 0.5rem 1.1rem;
+  border: 3px solid var(--text);
+  border-radius: 0.9rem;
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  border-style: dashed;
+  cursor: default;
+}
+:focus-visible {
+  outline: 4px solid var(--text);
+  outline-offset: 3px;
+}
+input:not([type="radio"]),
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  border: 3px solid var(--text);
+  border-radius: 0.9rem;
+  background: var(--field);
+}
+::placeholder {
+  color: inherit;
+  opacity: 0.8;
+}
+[hidden] {
+  display: none !important;
+}
+.for-readers {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Layout */
+.app {
+  min-height: 100dvh;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.wordmark {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+}
+nav button {
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+nav button[aria-current] {
+  font-weight: 800;
+  text-decoration: underline 4px;
+  text-underline-offset: 0.4rem;
+}
+.banner {
+  padding: 0.6rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--field);
+  font-size: 1.0625rem;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #0d0b24;
+  color: #fff1d2;
+}
+.stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stage video[data-front="true"] {
+  transform: scaleX(-1);
+}
+.stage p {
+  position: relative;
+  padding: 1rem;
+  text-align: center;
+}
+main > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.row > * {
+  flex: 1 1 auto;
+}
+.row form {
+  flex: 1 1 11rem;
+  display: flex;
+  gap: 0.75rem;
+}
+.hint {
+  text-wrap: pretty;
+}
+
+/* The one button that matters: impossible to miss, and it fills as time passes. */
+.primary {
+  position: relative;
+  overflow: hidden;
+  min-height: 7.5rem;
+  border-color: var(--action);
+  border-radius: 1.75rem;
+  background: var(--action);
+  color: var(--on-action);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fill);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.primary[data-filling="true"]::before {
+  animation: fill var(--seconds) linear forwards;
+}
+.primary span {
+  position: relative;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Describe fills the screen exactly, so the button never moves from under a thumb. */
+.app[data-screen="describe"] {
+  height: 100dvh;
+}
+.app[data-screen="describe"] .stage {
+  flex: 1 1 0;
+  min-height: 5rem;
+}
+.app[data-screen="describe"] main {
+  flex: 1.3 1 0;
+  min-height: 0;
+  display: flex;
+}
+/* Once there is something to read, the words matter more than the picture. */
+.app[data-screen="describe"]:has(.netra) .stage {
+  flex-grow: 0.35;
+}
+.describe {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.words {
+  flex: 1 1 0;
+  min-height: 3rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.netra {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+.user {
+  padding-left: 0.9rem;
+  font-weight: 700;
+}
+.user::before {
+  content: "“";
+  margin-left: -0.6em;
+}
+.user::after {
+  content: "”";
+}
+.doing,
+.status {
+  font-weight: 700;
+}
+.notice {
+  font-weight: 700;
+}
+.app[data-screen="people"] .stage {
+  height: 34dvh;
+}
+
+/* People */
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 3px solid var(--text);
+}
+.list strong {
+  flex: 1 1 6rem;
+  overflow-wrap: anywhere;
+  font-size: 1.5rem;
+}
+.list img,
+.no-photo {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--field);
+  object-fit: cover;
+}
+
+/* Memories */
+.moments {
+  display: grid;
+  gap: 2.25rem;
+}
+.moments li {
+  display: grid;
+  gap: 0.75rem;
+}
+.moments video {
+  width: 100%;
+  max-height: 50dvh;
+  border-radius: 1.25rem;
+  background: #0d0b24;
+}
+
+/* Settings */
+.app .settings {
+  gap: 1.75rem;
+}
+.settings section {
+  display: grid;
+  gap: 0.75rem;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.choices label {
+  position: relative;
+  cursor: pointer;
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices span {
+  display: grid;
+  place-items: center;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.1rem;
+  border: 3px solid var(--text);
+  border-radius: 0.9rem;
+}
+.choices input:checked + span {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+  font-weight: 700;
+}
+.choices input:focus-visible + span {
+  outline: 4px solid var(--text);
+  outline-offset: 3px;
+}
+.select {
+  display: grid;
+  gap: 0.6rem;
+}
+
+@media (max-width: 22.5rem) {
+  nav {
+    column-gap: 0.8rem;
+  }
+  nav button {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 56rem) and (min-height: 34rem) {
+  .app {
+    max-width: 80rem;
+    padding-inline: 2rem;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .app[data-screen="memories"],
+  .app[data-screen="settings"] {
+    max-width: 50rem;
+  }
+  .app[data-screen="describe"],
+  .app[data-screen="people"] {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) / 1.35fr 1fr;
+    height: 100dvh;
+    column-gap: 2rem;
+  }
+  .app > header,
+  .app > .banner {
+    grid-column: 1 / -1;
+  }
+  .app .stage {
+    grid-row: 3;
+    height: auto !important;
+  }
+  .app[data-screen="describe"] main,
+  .app[data-screen="people"] main {
+    grid-row: 3;
+    grid-column: 2;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+@media (max-height: 34rem) {
+  .app[data-screen="describe"] {
+    height: auto;
+  }
+  .app[data-screen="describe"] .stage {
+    flex: none;
+    height: 45dvh;
+  }
+  .words {
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary::before {
+    transition: none;
+  }
+}
